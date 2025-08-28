@@ -1,0 +1,90 @@
+#printArea {
+	.table-container {
+		border-top: 1px solid #8fbc8f;
+		table.table-layout {
+			width: 500px;
+			border-collapse: collapse;
+			table-layout: fixed;
+			.table-layout {
+			}
+			td {
+				border: 1px solid #c0c0c0;
+				text-align: center;
+				vertical-align: center;
+			}
+
+			td.table-cell {
+				background: #f6f6f6;
+				width: 110px;
+			}
+		}
+	}
+	:deep(.el-select .el-input__wrapper.is-focus) {
+		box-shadow: none !important;
+	}
+	h2 {
+		display: block;
+		font-size: 1.8em;
+
+		font-weight: bold;
+	}
+	h4 {
+		display: block;
+		font-size: 1.2em;
+
+		font-weight: bold;
+	}
+	:deep( .el-upload-list) {
+		padding: 0;
+		position: relative;
+		margin-top: -32px;
+		margin-left: 140px;
+		list-style: none;
+		height: 32px;
+		width: 125%;
+		display: flex;
+	}
+	:deep( .el-upload-list__item:first-child) {
+		margin-top: 5px;
+	}
+	:deep( .el-upload-list__item-status-label) {
+		right: 5px;
+		top: 1px;
+		line-height: inherit;
+		display: none;
+	}
+	:deep(.el-input__wrapper) {
+		box-shadow: 0 0 0 0px var(--el-input-border-color, var(--el-border-color)) inset;
+		cursor: default;
+		.el-input__inner {
+			cursor: default !important;
+		}
+	}
+	:deep(.el-textarea__inner) {
+		box-shadow: 0 0 0 0px var(--el-input-border-color, var(--el-border-color)) inset;
+		resize: none;
+		cursor: default;
+	}
+	:deep( .el-input-group__append) {
+		border: none !important;
+		background-color: white;
+		padding: 0 10px;
+	}
+	:deep(.time-picker) {
+		height: 36px !important;
+		line-height: 36px !important;
+		width: 100%;
+		.el-input__suffix {
+			width: 5px;
+			margin-right: 10px;
+		}
+	}
+	.static-content-item {
+		//   width: 80px;
+		display: flex;
+		justify-content: center;
+		text-align: center;
+		align-items: center;
+		font-size: 14px;
+	}
+}

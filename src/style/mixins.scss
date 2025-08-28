@@ -1,0 +1,80 @@
+// 设置滚动条
+@mixin setScrollBar($width: 8px, $height: 8px, $trackColor: #ebeef5, $thumb: #909399) {
+	//修改滚动条下面的宽度
+	&::-webkit-scrollbar {
+		width: $width;
+		height: $height;
+	}
+	//修改滚动条的下面的样式
+	&::-webkit-scrollbar-track {
+		border-right: 1px solid $trackColor;
+		-webkit-border-radius: 2em;
+		-moz-border-radius: 2em;
+		border-radius: 2em;
+	}
+	//修改滑块样式
+	&::-webkit-scrollbar-thumb {
+		background-color: $thumb;
+		-webkit-border-radius: 2em;
+		-moz-border-radius: 2em;
+		border-radius: 2em;
+	}
+}
+
+// 设置文字过长显示省略号
+// line：在当前行显示省略号
+@mixin setEllipsis($line) {
+	display: -webkit-box;
+	overflow: hidden;
+	white-space: wrap;
+	text-overflow: ellipsis;
+	-webkit-box-orient: vertical; /* -webkit-box-orient 必须结合的属性 ，设置或检索伸缩盒对象的子元素的排列方式 */
+	-webkit-line-clamp: $line; /* -webkit-line-clamp用来限制在一个块元素显示的文本的行数 */
+}
+.upload-file-wrapper {
+	position: fixed;
+	z-index: 20;
+	right: 16px;
+	bottom: 16px;
+
+	.uploader-app {
+		width: 560px;
+	}
+
+	.file-panel {
+		border: 1px solid #e2e2e2;
+		border-radius: 7px 7px 0 0;
+		box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+
+		.file-title {
+			display: flex;
+			height: 40px;
+			line-height: 40px;
+			padding: 0 15px;
+			border-bottom: 1px solid #ddd;
+
+			.title-span {
+				padding-left: 0;
+				margin-bottom: 0;
+				font-size: 16px;
+
+				.count {
+					color: $SecondaryText;
+				}
+			}
+		}
+
+		.file-list {
+			position: relative;
+			height: 240px;
+			overflow-x: hidden;
+			overflow-y: auto;
+			font-size: 12px;
+			list-style: none;
+			@include setScrollBar(6px, #ebeef5, #c0c4cc);
+		}
+	}
+}
+:deep() .select-file-btn {
+	display: none;
+}

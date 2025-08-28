@@ -1,0 +1,150 @@
+.printArea {
+	.table-container {
+		border-top: 1px solid #8fbc8f;
+		margin-bottom: 20px;
+		table.table-layout {
+			width: 999px;
+			border-collapse: collapse;
+			// table-layout: fixed;
+			.table-layout {
+			}
+			td {
+				border: 1px solid #c0c0c0;
+				text-align: center;
+				vertical-align: center;
+			}
+
+			td.table-cell {
+				background: #f6f6f6;
+				width: 110px;
+				padding: 0 4px 0 4px;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				position: relative;
+			}
+		}
+	}
+	.top-area {
+		margin-right: 100px;
+		margin-top: 20px;
+	}
+	h2 {
+		display: block;
+		font-size: 1.8em;
+
+		font-weight: bold;
+	}
+	h4 {
+		display: block;
+		font-size: 1.2em;
+
+		font-weight: bold;
+	}
+	:deep(.el-select) {
+		width: 100% !important;
+	}
+	:deep(.el-select .el-input__wrapper.is-focus) {
+		box-shadow: none !important;
+	}
+	.el-radio-group {
+		display: flex;
+		justify-content: flex-start !important;
+		padding: 5px;
+	}
+	.el-checkbox-group {
+		padding: 5px;
+		justify-content: flex-start !important;
+		display: flex;
+	}
+	:deep(.el-upload-list) {
+		padding: 0;
+		position: relative;
+		margin-top: -32px;
+		margin-left: 140px;
+		list-style: none;
+		height: 32px;
+		width: 125%;
+		display: flex;
+	}
+	:deep(.el-upload-list__item-name) {
+		color: #606266;
+		display: block;
+		margin-right: 20px;
+		overflow: hidden;
+		padding-left: 4px;
+		text-overflow: ellipsis;
+		-webkit-transition: color 0.3s;
+		transition: color 0.3s;
+		white-space: nowrap;
+	}
+	:deep(.el-upload-list__item:first-child) {
+		margin-top: 5px;
+	}
+
+	:deep(.el-upload-list__item-status-label) {
+		right: 5px;
+		top: 1px;
+		line-height: inherit;
+		display: none;
+	}
+
+	:deep(.el-input__wrapper) {
+		margin-left: -4px;
+		box-shadow: 0 0 0 0px var(--el-input-border-color, var(--el-border-color)) inset;
+		background-color: unset;
+		cursor: default;
+	}
+	:deep(:not(.is-disabled) > .el-input-group__append, .el-input-group__prepend) {
+		padding: 0 5px !important;
+		box-shadow: none;
+		background-color: unset;
+	}
+	:deep(.is-disabled > .el-input-group__append, .el-input-group__prepend) {
+		padding: 0 5px !important;
+		box-shadow: none;
+		background-color: unset;
+	}
+	:deep(.el-input__wrapper) {
+		position: relative;
+		.el-input__suffix {
+			position: absolute;
+			width: 100%;
+			display: flex;
+			justify-content: flex-end;
+			margin-right: 15px;
+		}
+	}
+	:deep(.el-textarea__inner) {
+		box-shadow: 0 0 0 0px var(--el-input-border-color, var(--el-border-color)) inset;
+		resize: none;
+	}
+	:deep(.time-picker) {
+		height: 36px !important;
+		line-height: 36px !important;
+		width: 100%;
+	}
+	:deep(.el-textarea.is-disabled .el-textarea__inner) {
+		background-color: unset;
+	}
+	.static-content-item {
+		display: flex;
+		justify-content: center;
+		text-align: center;
+		align-items: center;
+		font-size: 14px;
+	}
+	.required:before {
+		content: '*';
+		color: red;
+		font-size: 14px;
+		font-weight: bold;
+		display: inline-block;
+		vertical-align: middle;
+		position: absolute;
+		transform: translate(-40px, 2px);
+	}
+}
+
+@mixin printArea {
+}

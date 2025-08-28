@@ -1,0 +1,62 @@
+.bg {
+	width: 100%;
+	height: 100%;
+	padding: 16px 16px 0 16px;
+	background-image: url('../../assets/pageBg.png');
+	background-size: cover;
+	background-position: center center;
+}
+.dv-dec-10,
+.dv-dec-10-s {
+	width: 33.3%;
+	height: 5px;
+}
+.dv-dec-10-s {
+	transform: rotateY(180deg);
+}
+.dv-dec-8 {
+	width: 200px;
+	height: 50px;
+}
+.title {
+	color: aliceblue;
+	position: relative;
+	width: 500px;
+	text-align: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+
+	.title-text {
+		font-size: 24px;
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		transform: translate(-50%);
+	}
+
+	.dv-dec-6 {
+		position: absolute;
+		left: 50%;
+		width: 250px;
+		height: 8px;
+		transform: translate(-50%);
+	}
+}
+.body-box {
+	margin-top: 16px;
+	display: flex;
+	flex-direction: column;
+
+	//下方区域的布局
+	.content-box {
+		display: grid;
+		grid-template-columns: 2fr 3fr 5fr 3fr 2fr;
+	}
+
+	// 底部数据
+	.bototm-box {
+		margin-top: 10px;
+		display: grid;
+		grid-template-columns: repeat(2, 50%);
+	}
+}

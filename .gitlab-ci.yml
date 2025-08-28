@@ -1,0 +1,74 @@
+image: node:18
+
+stages:
+  - build_deploy_pro
+  - build_deploy_dev
+
+variables:
+  REMOTE_SERVER: '10.0.33.82'
+  TEST_SERVER: '10.0.33.81'
+  REMOTE_USERNAME: 'root'
+  REMOTE_PATH_PRO: '/home/jkMicroService/snowy/nginx'
+  REMOTE_PATH_DEV: '/home/jkTest/nginx'
+
+cache:
+  # key: ${CI_COMMIT_REF_SLUG}
+  key: ${CI_COMMIT_BRANCH}
+  paths:
+    - node_modules/
+    - ~/.npm
+
+before_script:
+  - npm config set registry https://registry.npmmirror.com
+  - npm config set progress false
+  - npm config set audit false
+  # 使用阿里云源来加速安装 sshpass
+  # 清除 apt 缓存
+  - apt-get clean
+
+  # 设置阿里云的 Debian 源，直接覆盖 /etc/apt/sources.list
+  - echo "deb http://mirrors.aliyun.com/debian/ bookworm main contrib non-free" > /etc/apt/sources.list
+  - echo "deb http://mirrors.aliyun.com/debian/ bookworm-updates main contrib non-free" >> /etc/apt/sources.list
+  - echo "deb http://mirrors.aliyun.com/debian-security bookworm-security main contrib non-free" >> /etc/apt/sources.list
+
+  # 确认新源已正确添加
+  - cat /etc/apt/sources.list
+
+  # 清空 sources.list.d 目录
+  - rm -rf /etc/apt/sources.list.d/*
+
+  - apt-get update -y && apt-get install -y --no-install-recommends sshpass
+  # 确认 sshpass 已安装
+  - sshpass -V
+build_deploy_dev:
+  stage: build_deploy_dev
+  only:
+    - dev
+  script:
+    - npm install --cache .npm
+    - npm run build-test
+  interruptible: true
+  after_script:
+    - echo "-------start web--------"
+    # debug1: load_hostkeys: fopen /etc/ssh/ssh_known_hosts: No such file or directory
+    # - sshpass -p "$SSH_PASSWORD" ssh -v -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null $REMOTE_USERNAME@$TEST_SERVER "rm -rf $REMOTE_PATH_DEV/html/yun"
+    - sshpass -p "jianke@2002" scp -o StrictHostKeyChecking=no -r $CI_PROJECT_DIR/dist/* $REMOTE_USERNAME@$TEST_SERVER:$REMOTE_PATH_DEV/html/
+    - echo "-------end web--------"
+  tags:
+    - server
+
+build_deploy_pro:
+  stage: build_deploy_pro
+  only:
+    - master
+  script:
+    - npm install --cache .npm && node ./public/build.js
+    - npm run build
+
+  after_script:
+    - echo "-------start web--------"
+    # - sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no $REMOTE_USERNAME@$REMOTE_SERVER "rm -rf $REMOTE_PATH_PRO/data/yun"
+    - sshpass -p "jianke@2002" scp -o StrictHostKeyChecking=no -r $CI_PROJECT_DIR/dist/* $REMOTE_USERNAME@$REMOTE_SERVER:$REMOTE_PATH_PRO/data/
+    - echo "-------end web--------"
+  tags:
+    - server

@@ -1,0 +1,345 @@
+#printArea {
+	.table-container {
+		border-top: 1px solid #8fbc8f;
+		margin-bottom: 20px;
+
+		table.table-layout {
+			max-width: 1600px;
+			width: 100%;
+			border-collapse: collapse;
+
+			td {
+				border: 1px solid #c0c0c0;
+				// text-align: center;
+				vertical-align: center;
+			}
+
+			td.table-cell {
+				background: #f6f6f6;
+				min-width: 110px;
+				padding: 0 4px 0 4px;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				position: relative;
+			}
+		}
+	}
+
+	:deep(.ant-input-number-group-wrapper) {
+		width: 100% !important;
+	}
+
+	:deep(.ant-input-number-input) {
+		height: 38px !important;
+	}
+
+	:deep(.ant-input-number-disabled) {
+		background-color: unset;
+		color: var(--el-disabled-text-color);
+		height: 38px !important;
+	}
+
+	::placeholder {
+		color: rgb(178, 180, 186) !important;
+	}
+
+	:deep(.ant-input-number-group-addon) {
+		background-color: unset;
+		color: var(--el-color-info);
+		border: unset;
+	}
+
+	.top-area {
+		margin-right: 80px;
+		margin-top: 20px;
+	}
+
+	h2 {
+		display: block;
+		font-size: 1.8em;
+
+		font-weight: bold;
+	}
+
+	h4 {
+		display: block;
+		font-size: 1.2em;
+
+		font-weight: bold;
+	}
+
+	:deep(.el-select) {
+		width: 100% !important;
+	}
+
+	:deep(.el-select .el-input__wrapper.is-focus) {
+		box-shadow: none !important;
+	}
+
+	.el-radio-group {
+		display: flex;
+		justify-content: flex-start !important;
+		padding: 5px;
+		height: 38px;
+	}
+
+	.el-checkbox-group {
+		padding: 5px;
+		justify-content: flex-start !important;
+		display: flex;
+	}
+
+	:deep(.el-upload-list) {
+		padding: 0;
+		position: relative;
+		margin-top: -32px;
+		margin-left: 140px;
+		list-style: none;
+		height: 32px;
+		width: 125%;
+		display: flex;
+	}
+
+	:deep(.el-upload-list__item-name) {
+		color: #606266;
+		display: block;
+		margin-right: 20px;
+		overflow: hidden;
+		padding-left: 4px;
+		text-overflow: ellipsis;
+		-webkit-transition: color 0.3s;
+		transition: color 0.3s;
+		white-space: nowrap;
+	}
+
+	:deep(.el-upload-list__item:first-child) {
+		margin-top: 5px;
+	}
+
+	:deep(.el-upload-list__item-status-label) {
+		right: 5px;
+		top: 1px;
+		line-height: inherit;
+		display: none;
+	}
+
+	:deep(.el-input-number) {
+		width: 100%;
+
+		.el-input__inner {
+			text-align: left;
+		}
+	}
+
+	:deep(.el-input__wrapper) {
+		margin-left: -4px;
+		box-shadow: 0 0 0 0px var(--el-input-border-color, var(--el-border-color)) inset;
+		background-color: unset;
+		cursor: default;
+	}
+
+	:deep(:not(.is-disabled) > .el-input-group__append, .el-input-group__prepend) {
+		padding: 0 5px !important;
+		box-shadow: none;
+		background-color: unset;
+	}
+
+	:deep(.is-disabled > .el-input-group__append, .el-input-group__prepend) {
+		padding: 0 5px !important;
+		box-shadow: none;
+		background-color: unset;
+	}
+
+	:deep(.el-input__wrapper) {
+		position: relative;
+
+		.el-input__suffix {
+			position: absolute;
+			width: 100%;
+			display: flex;
+			justify-content: flex-end;
+			margin-right: 15px;
+		}
+	}
+
+	:deep(.el-textarea__inner) {
+		box-shadow: 0 0 0 0px var(--el-input-border-color, var(--el-border-color)) inset;
+		resize: none;
+	}
+
+	:deep(.time-picker) {
+		height: 38px !important;
+		line-height: 38px !important;
+		width: 100%;
+	}
+
+	:deep(.el-textarea.is-disabled .el-textarea__inner) {
+		background-color: unset;
+	}
+
+	:deep(.el-radio-group) {
+		margin-left: 6px;
+	}
+
+	:deep(.el-date-editor--daterange) {
+		margin-left: 3px !important;
+	}
+
+	.static-content-item {
+		display: flex;
+		justify-content: center;
+		text-align: center;
+		align-items: center;
+		font-size: 14px;
+	}
+
+	.required:before {
+		content: '*';
+		color: red;
+		font-size: 14px;
+		font-weight: bold;
+		display: inline-block;
+		// display: flex;
+		vertical-align: middle;
+		position: absolute;
+		transform: translate(-40px, 2px);
+		// transform: translate(4px, 2px);
+	}
+
+	.requiredFixed:before {
+		content: '*';
+		color: red;
+		font-size: 14px;
+		font-weight: bold;
+		vertical-align: middle;
+		display: flex;
+		position: absolute;
+		transform: translate(4px, 2px);
+	}
+
+	.requiredBackground {
+		background-color: #f3092836 !important;
+	}
+
+	.user-select {
+		display: flex;
+		width: 100%;
+		justify-content: space-between;
+		padding: 4px;
+		padding-bottom: 0;
+
+		.left {
+			display: flex;
+			align-items: center;
+			flex: 0.95;
+
+			&.user-tag-container {
+				display: flex;
+				flex-wrap: wrap;
+			}
+		}
+
+		.right {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+	}
+
+	:deep() .ant-input-borderless[disabled] {
+		color: rgb(178, 180, 186) !important;
+	}
+
+	:deep() .ant-input-borderless {
+		word-break: break-all !important;
+	}
+
+	:deep().el-range-editor.is-disabled input {
+		background-color: unset !important;
+	}
+}
+
+.delIcon {
+	margin: 1% 0 0 0.5%;
+	position: absolute;
+	cursor: pointer;
+}
+
+.delIcon:hover {
+	color: var(--el-color-danger);
+}
+
+:deep(.el-table__header-wrapper) {
+	.labelRequired {
+		.cell {
+			display: inline-block;
+			position: relative;
+			padding-left: 18px;
+			vertical-align: middle;
+
+			&:before {
+				content: '*';
+				color: red;
+				font-size: 14px;
+				font-weight: bold;
+				display: inline-block;
+				vertical-align: middle;
+				position: absolute;
+				left: 6px;
+				top: 50%;
+				transform: translateY(-50%);
+			}
+		}
+	}
+}
+
+:deep(.tableArea) {
+	font-size: 14px;
+	--el-table-border-color: #c0c0c0;
+	.el-table {
+		border-top: 2px solid #8fbc8f;
+	}
+	th.el-table__cell.is-leaf {
+		background-color: #f6f6f6;
+		color: rgba(0, 0, 0, 0.85);
+		font-weight: normal;
+	}
+	.el-table__footer-wrapper {
+		border-top: 0;
+	}
+	.ant-input-number-input {
+		padding: 0;
+	}
+	.el-input-number .el-input__wrapper {
+		padding: 0;
+		text-align: center;
+	}
+	.ant-input-number-group-addon {
+		padding: 0;
+		padding-right: 5px;
+	}
+	.el-table--border .el-table__inner-wrapper::after {
+		height: 0;
+	}
+	.el-table--small .cell {
+		min-height: 23px;
+	}
+}
+:deep(.tableArea-footer) {
+	border-top: 0 !important;
+	tr {
+		td {
+			border-top: none !important;
+		}
+	}
+	.table-cell {
+		width: 186px;
+	}
+}
+:deep() .el-date-editor {
+	width: 100%;
+}
+
+@mixin printArea {
+}

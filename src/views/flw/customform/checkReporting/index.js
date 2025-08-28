@@ -1,0 +1,30 @@
+export const indexDetailOption = {
+	bigTitle: '项目验收用印',
+	formJson: [
+		{ label: '本次操作类型', type: 'group' },
+		{ label: '操作类型', prop: 'htActionType' },
+		{ label: '申请人单位', prop: 'htMainType' },
+		{ label: '专业总工', prop: 'mainLeader' },
+		{ label: '申请人', prop: 'actionOwner' },
+		{ label: '主合同信息', type: 'group' },
+		{ label: '主合同名称', prop: 'mainContractName' },
+		{ label: '建科所占金额', prop: 'mainContractAmount' },
+		{ label: '项目类型', prop: 'bizProjectType' },
+		{ label: '备注', prop: 'contractMemo' },
+		{ label: '基本信息', type: 'group' },
+		{ label: '本次验收内容', prop: 'basicMemo' },
+		{ label: '竣工资料', prop: 'compleData', type: 'upload' },
+		{ label: '用印信息', type: 'group' },
+		{ label: '责任部门', prop: 'companyOrDepartment' },
+		{ label: '责任人', prop: 'owner' },
+		{ label: '用印日期', prop: 'printDate' },
+		{ label: '用印份数', prop: 'printNum' },
+		{ label: '印章类别', prop: 'printType' },
+		{ label: '印章主体', prop: 'printMain' },
+		{ label: '用印要求', prop: 'printAsk' },
+		{ label: '物流信息', type: 'group' },
+		{ label: '代发快递', prop: 'logisticsType' },
+		{ label: '寄件人信息', prop: 'senderInfo' },
+		{ label: '收件人信息', prop: 'recipientInfo' }
+	]
+}
